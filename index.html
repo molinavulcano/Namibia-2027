@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Namibia Road Trip · 10/5 – 24/5</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Namibia 27">
+  <meta name="theme-color" content="#11100E" id="theme-color-meta">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Default: Dark Mode — Noche en Etosha */
+      --bg: #11100E;
+      --bg-elevated: #1A1815;
+      --bg-subtle: #24211D;
+      --border: #332E28;
+      --text: #F4EDE2;
+      --text-secondary: #BFB4A3;
+      --text-muted: #8C8275;
+
+      --primary: #E06D3B;
+      --primary-light: #F2994A;
+      --primary-soft: rgba(224, 109, 59, 0.18);
+
+      --secondary: #4A90A4;
+      --secondary-light: #6EB0C4;
+      --secondary-soft: rgba(74, 144, 164, 0.18);
+
+      --gold: #E6B85C;
+      --gold-soft: rgba(230, 184, 92, 0.16);
+
+      --danger: #FCA5A5;
+      --danger-bg: rgba(185, 28, 28, 0.28);
+      --warn: #FDBA74;
+      --warn-bg: rgba(194, 65, 12, 0.28);
+      --ok: #86EFAC;
+      --ok-bg: rgba(21, 128, 61, 0.28);
+
+      --glass: rgba(17, 16, 14, 0.84);
+      --glass-border: rgba(51, 46, 40, 0.85);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    [data-theme="light"] {
+      /* Optional: Light Mode — Arena de Deadvlei */
+      --bg: #FAF6F0;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F2EBE0;
+      --border: #E8DFD3;
+      --text: #1C1917;
+      --text-secondary: #57534E;
+      --text-muted: #8C8278;
+
+      --primary: #C85A32;
+      --primary-light: #E07A4B;
+      --primary-soft: rgba(200, 90, 50, 0.12);
+
+      --secondary: #1E3F5A;
+      --secondary-light: #2F5D7C;
+      --secondary-soft: rgba(30, 63, 90, 0.10);
+
+      --gold: #D49A3A;
+      --gold-soft: rgba(212, 154, 58, 0.14);
+
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --warn: #C2410C;
+      --warn-bg: #FFEDD5;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+
+      --glass: rgba(250, 246, 240, 0.86);
+      --glass-border: rgba(232, 223, 211, 0.92);
+      --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 10px 30px rgba(28, 25, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100%;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Sticky Top Header + Segmented Navigation Tabs (Google Sites iframe friendly) */
+    /* Minimal Sticky Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: calc(var(--safe-top) + 10px) 16px 10px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(224, 109, 59, 0.28);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Fixed Floating Bottom Glassmorphism Pill Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 480px;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      padding: 6px 4px;
+      border-radius: 18px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.22s var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.94);
+    }
+
+    .nav-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(224, 109, 59, 0.38);
+    }
+
+    /* Views & Transitions */
+    .view {
+      display: none;
+      padding: 14px 14px 20px;
+      animation: viewIn 0.35s var(--ease) both;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Card (Ruta) */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px 20px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1E3F5A 0%, #2F5D7C 34%, #C85A32 82%, #E07A4B 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(230, 184, 92, 0.35), transparent 48%);
+      pointer-events: none;
+    }
+
+    .hero-sun {
+      position: absolute;
+      right: -24px;
+      bottom: -36px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 224, 158, 0.36) 0%, rgba(255, 224, 158, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 33px;
+      line-height: 1.06;
+      font-weight: 700;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      opacity: 0.92;
+      font-weight: 500;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 10px;
+      opacity: 0.88;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 20px 2px 10px;
+    }
+
+    .section-head h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-head span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    /* Trip Progress */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transition: width 0.55s var(--ease);
+    }
+
+    /* Schematic SVG Route Map */
+    .map-card {
+      padding: 14px 12px 12px;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+    }
+
+    .map-node:active {
+      opacity: 0.7;
+    }
+
+    .map-caption {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Overview Timeline */
+    .mini-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mini-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: left;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .mini-item:active { transform: scale(0.98); }
+
+    .mini-item.done {
+      border-color: rgba(134, 239, 172, 0.35);
+    }
+
+    .mini-date {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      color: var(--primary-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.05;
+    }
+
+    .mini-item.done .mini-date {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .mini-date small {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+
+    .mini-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mini-info strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    /* Horizontal Day Selector */
+    .day-pills-wrap {
+      margin: 0 0 10px;
+      padding: 4px 0 6px;
+    }
+
+    .day-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .day-pills::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.2s var(--ease);
+    }
+
+    .day-pill:active { transform: scale(0.94); }
+
+    .day-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(224, 109, 59, 0.3);
+    }
+
+    .day-pill.done:not(.active) {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    /* Filter Chips & Search */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .search-box input::placeholder { color: var(--text-muted); }
+
+    .region-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .region-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all 0.2s var(--ease);
+    }
+
+    .chip.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    /* Day Accordion Card */
+    .day-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      scroll-margin-top: calc(var(--safe-top) + 74px);
+    }
+
+    .day-card.open {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .day-card.completed {
+      border-color: rgba(134, 239, 172, 0.42);
+    }
+
+    .day-header {
+      width: 100%;
+      padding: 14px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.2s var(--ease);
+    }
+
+    .day-header:active { background: var(--bg-subtle); }
+
+    .day-num {
+      min-width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--gold-soft));
+      color: var(--primary-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.05;
+    }
+
+    .day-card.completed .day-num {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .day-num small {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .day-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .day-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--secondary-soft);
+      color: var(--secondary-light);
+    }
+
+    .tag-km {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .tag-gold { background: var(--gold-soft); color: var(--gold); }
+    .tag-high { background: var(--danger-bg); color: var(--danger); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+
+    .day-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .day-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 4px;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .day-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--primary-light);
+    }
+
+    /* Smooth Accordion Body */
+    .day-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ease);
+    }
+
+    .day-card.open .day-body-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .day-body-inner { overflow: hidden; }
+
+    .day-body {
+      padding: 0 15px 15px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .stay-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 13px 0 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--secondary-soft);
+      color: var(--secondary-light);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .alert-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin: 9px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(253, 186, 116, 0.22);
+    }
+
+    .alert-box.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(252, 165, 165, 0.22);
+    }
+
+    /* Internal Vertical Timeline */
+    .v-timeline {
+      position: relative;
+      padding-left: 18px;
+      margin: 12px 0;
+    }
+
+    .v-timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .v-step {
+      position: relative;
+      padding-bottom: 12px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .v-step:last-child { padding-bottom: 2px; }
+
+    .v-step::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--bg-elevated);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .v-step strong.time {
+      display: inline-block;
+      color: var(--primary-light);
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .v-step ul {
+      margin: 5px 0 2px 16px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+    }
+
+    .v-step ul li { margin-bottom: 3px; }
+
+    /* Day Done Checkbox */
+    .done-toggle {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      transition: all 0.22s var(--ease);
+    }
+
+    .done-toggle:active { transform: scale(0.98); }
+
+    .done-toggle.checked {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: rgba(134, 239, 172, 0.3);
+    }
+
+    /* Reservas Checklist */
+    .booking-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      width: 100%;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--ease), border-color 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+
+    .booking-item:active { transform: scale(0.98); }
+
+    .booking-item.checked {
+      border-color: rgba(134, 239, 172, 0.35);
+      opacity: 0.85;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: transparent;
+      transition: all 0.22s var(--ease);
+    }
+
+    .booking-item.checked .check-circle {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #11100E;
+      font-weight: 800;
+    }
+
+    .booking-content { flex: 1; min-width: 0; }
+
+    .booking-content strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .booking-item.checked .booking-content strong {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .booking-content span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Top Rankings */
+    .top-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 15px;
+      border-radius: 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-card.podium {
+      border-color: rgba(230, 184, 92, 0.45);
+      background: linear-gradient(135deg, var(--bg-elevated), var(--gold-soft));
+    }
+
+    .rank-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+    }
+
+    .top-card.podium .rank-badge { background: rgba(230, 184, 92, 0.2); }
+
+    .top-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .top-info span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Stays list */
+    .stays-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .stay-row strong {
+      display: block;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stay-row small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stay-date {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-light);
+      background: var(--primary-soft);
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Sticky Top Header -->
+    <header class="top-bar">
+      <div class="top-row">
+        <div class="brand">
+          <div class="brand-dot" aria-hidden="true">🇳🇦</div>
+          <div class="brand-text">
+            <strong>Namibia 2027</strong>
+            <span>10/5 – 24/5 · Road Trip</span>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeToggle" aria-label="Cambiar entre Noche en Etosha y Arena de Deadvlei" title="Cambiar tema">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: RUTA -->
+    <main id="view-ruta" class="view active">
+      <section class="hero">
+        <div class="hero-sun"></div>
+        <div class="hero-badge">🏜️ 4x4 Expedition · 15 días</div>
+        <h1>Namibia<br>Road Trip</h1>
+        <p class="hero-sub">10/5 – 24/5 · 15 días / 14 noches</p>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>15</strong><span>Días</span></div>
+          <div class="stat-box"><strong>14</strong><span>Noches</span></div>
+          <div class="stat-box"><strong>2.780</strong><span>km aprox</span></div>
+          <div class="stat-box"><strong>10</strong><span>Paradas</span></div>
+        </div>
+      </section>
+
+      <!-- Progress -->
+      <section class="card" style="margin-bottom: 12px;">
+        <div class="progress-header">
+          <span>Progreso del viaje</span>
+          <span id="tripProgressLabel" style="color: var(--primary-light);">0 / 15 días</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="tripProgressFill"></div>
+        </div>
+      </section>
+
+      <!-- 4x4 Rental Highlight Card -->
+      <section class="card" style="margin-bottom: 12px; border-color: rgba(224, 109, 59, 0.4); background: linear-gradient(135deg, var(--bg-elevated), var(--primary-soft));">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 42px; height: 42px; border-radius: 13px; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 20px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(224, 109, 59, 0.3);">🚙</div>
+          <div style="flex: 1; min-width: 0;">
+            <span style="display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary-light);">Alquiler 4x4 · Windhoek</span>
+            <strong style="display: block; font-size: 14px; font-weight: 800; color: var(--text); margin-top: 1px;">4×4: 10/5 (09:00) → 24/5 (17:00)</strong>
+            <span style="display: block; font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;">Vuelo de regreso: 24/5 · 21:30 hs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schematic Route Map -->
+      <div class="section-head">
+        <h2>Mapa de Ruta</h2>
+        <span>Toca una parada</span>
+      </div>
+      <section class="card map-card">
+        <svg class="map-svg" viewBox="0 0 360 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa esquemático de la ruta por Namibia">
+          <path d="M115 24 L250 24 L315 28 L330 42 L265 44 L235 60 L235 205 L215 292 L160 302 L120 278 L108 215 L96 155 L76 92 L115 24 Z" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="26" y="185" fill="var(--secondary-light)" font-size="10" font-weight="700" letter-spacing="1.5" opacity="0.7" transform="rotate(-82 26 185)">ATLÁNTICO</text>
+          <path d="M178 168 L184 252 L176 286 L122 262 L138 205 L108 158 L132 126 L146 92 L172 58 L185 112 L178 168" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+          
+          <g class="map-node" onclick="jumpToDay(1)">
+            <circle cx="178" cy="168" r="7" fill="var(--primary)" stroke="var(--bg-elevated)" stroke-width="2.5"/>
+            <text x="190" y="172" fill="var(--text)" font-size="10.5" font-weight="700">Windhoek</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(2)">
+            <circle cx="184" cy="252" r="6" fill="var(--primary)" stroke="var(--bg-elevated)" stroke-width="2"/>
+            <text x="195" y="255" fill="var(--text)" font-size="10" font-weight="700">Keetmanshoop</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(3)">
+            <circle cx="176" cy="286" r="6" fill="var(--gold)" stroke="var(--bg-elevated)" stroke-width="2"/>
+            <text x="187" y="290" fill="var(--text)" font-size="10" font-weight="700">Fish River</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(4)">
+            <circle cx="122" cy="262" r="6" fill="var(--secondary)" stroke="var(--bg-elevated)" stroke-width="2"/>
+            <text x="54" y="266" fill="var(--text)" font-size="10" font-weight="700">Lüderitz</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(5)">
+            <circle cx="138" cy="205" r="7.5" fill="var(--primary)" stroke="var(--bg-elevated)" stroke-width="2.5"/>
+            <text x="64" y="209" fill="var(--primary-light)" font-size="10.5" font-weight="800">Sossusvlei</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(7)">
+            <circle cx="108" cy="158" r="6.5" fill="var(--secondary)" stroke="var(--bg-elevated)" stroke-width="2"/>
+            <text x="42" y="162" fill="var(--secondary-light)" font-size="10" font-weight="700">Walvis Bay</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(8)">
+            <circle cx="132" cy="126" r="5.5" fill="var(--gold)" stroke="var(--bg-elevated)" stroke-width="2"/>
+            <text x="66" y="129" fill="var(--text)" font-size="10" font-weight="700">Spitzkoppe</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(10)">
+            <circle cx="146" cy="92" r="6.5" fill="var(--primary)" stroke="var(--bg-elevated)" stroke-width="2"/>
+            <text x="72" y="95" fill="var(--text)" font-size="10" font-weight="700">Damaraland</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(11)">
+            <circle cx="172" cy="58" r="8" fill="var(--gold)" stroke="var(--bg-elevated)" stroke-width="2.5"/>
+            <text x="185" y="61" fill="var(--text)" font-size="11" font-weight="800">Etosha NP</text>
+          </g>
+          <g class="map-node" onclick="jumpToDay(14)">
+            <circle cx="185" cy="112" r="6" fill="var(--secondary)" stroke="var(--bg-elevated)" stroke-width="2"/>
+            <text x="196" y="116" fill="var(--text)" font-size="10" font-weight="700">Okonjima</text>
+          </g>
+        </svg>
+        <p class="map-caption">Windhoek → Sur → Desierto → Costa → Damaraland → Etosha → Windhoek</p>
+      </section>
+
+      <!-- Quick Timeline -->
+      <div class="section-head">
+        <h2>Itinerario rápido</h2>
+        <span id="doneCountBadge">0 completados</span>
+      </div>
+      <div class="mini-timeline" id="miniTimeline"></div>
+    </main>
+
+    <!-- VIEW 2: DÍA A DÍA -->
+    <main id="view-dias" class="view">
+      <div class="day-pills-wrap">
+        <div class="day-pills" id="dayPills"></div>
+      </div>
+
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="daySearch" placeholder="Buscar parada, duna, alojamiento..." autocomplete="off">
+      </div>
+
+      <div class="region-chips" id="regionChips"></div>
+
+      <div id="daysList"></div>
+    </main>
+
+    <!-- VIEW 3: RESERVAS -->
+    <main id="view-reservas" class="view">
+      <div class="section-head" style="margin-top: 4px;">
+        <h2>Reservas</h2>
+        <span id="bookingsLabel">0 / 6</span>
+      </div>
+
+      <section class="card" style="margin-bottom: 16px;">
+        <div class="progress-header">
+          <span>Estado de experiencias</span>
+          <span id="bookingsPct" style="color: var(--ok);">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bookingsFill" style="background: linear-gradient(90deg, var(--ok), #34D399);"></div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2 style="font-size: 19px;">🔴 Prioridad Alta</h2>
+        <span>Imprescindibles</span>
+      </div>
+      <div id="highBookings"></div>
+
+      <div class="section-head">
+        <h2 style="font-size: 19px;">🟠 Recomendadas</h2>
+        <span>Opcionales top</span>
+      </div>
+      <div id="recBookings"></div>
+    </main>
+
+    <!-- VIEW 4: TOP -->
+    <main id="view-top" class="view">
+      <div class="section-head" style="margin-top: 4px;">
+        <h2>Top del Viaje</h2>
+        <span>8 momentos</span>
+      </div>
+      <div id="topList"></div>
+
+      <div class="section-head">
+        <h2>Alojamientos</h2>
+        <span>14 noches</span>
+      </div>
+      <div class="stays-grid" id="staysList"></div>
+    </main>
+  </div>
+
+  <!-- Fixed Floating Bottom Glassmorphism Pill Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-tab="ruta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <span>Ruta</span>
+    </button>
+    <button class="nav-btn" data-tab="dias">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Día a Día</span>
+    </button>
+    <button class="nav-btn" data-tab="reservas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Reservas</span>
+    </button>
+    <button class="nav-btn" data-tab="top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Top</span>
+    </button>
+  </nav>
+
+  <script>
+    const DAYS = [
+      {
+        day: 1, date: '10/5', shortTitle: 'Windhoek',
+        title: 'Llegada a Namibia (Windhoek)',
+        region: 'Centro',
+        km: 'Retiro 4x4 · 09:00',
+        stay: 'Windhoek Gardens Boutique',
+        highlight: '🚙 Retiro 09:00 AM',
+        alerts: [{ type: 'warn', text: '⛽ Aprovechar la tarde para cargar combustible a tope, comprar agua y provisiones, y dejar el 4x4 listo para salir a las 07:00.' }],
+        steps: [
+          { time: '09:00 AM', text: 'Recoger el 4x4 en Windhoek.' },
+          { time: 'Mediodía', text: 'Check-in en Windhoek Gardens Boutique y descanso.' },
+          { time: 'Tarde', text: 'Todo el mediodía y la tarde disponibles para recorrer:', list: ['Christuskirche', 'Centro de Windhoek', 'Independence Avenue'] },
+          { time: 'Prep', text: 'Comprar provisiones y agua para el road trip, cargar combustible a tope y dejar el 4x4 listo para salir temprano a las 07:00 al día siguiente. Noche: Windhoek.' }
+        ]
+      },
+      {
+        day: 2, date: '11/5', shortTitle: 'Keetmanshoop',
+        title: 'Windhoek → Keetmanshoop',
+        region: 'Sur',
+        km: '~500 km · ~5–6 h',
+        stay: 'Pooltjies Self Catering Overnight — Keetmanshoop',
+        highlight: '',
+        alerts: [{ type: 'warn', text: '⛽ Importante: Llenar combustible en Keetmanshoop antes de salir al día siguiente.' }],
+        steps: [
+          { time: '07:00', text: 'Salida de Windhoek. Día principalmente de carretera.' },
+          { time: '🌳', text: 'Quiver Tree Forest: Bosque de árboles de aljaba. Uno de los paisajes más característicos del sur de Namibia. Ideal para el atardecer.' },
+          { time: '🪨', text: 'Giant’s Playground: Enormes formaciones de dolerita. Rocas apiladas naturalmente formando un auténtico “laberinto”. Si el horario lo permite, hacer ambos al final de la tarde.' }
+        ]
+      },
+      {
+        day: 3, date: '12/5', shortTitle: 'Fish River → Lüderitz',
+        title: 'Keetmanshoop → Fish River Canyon → Lüderitz',
+        region: 'Sur',
+        km: '~570 km · día largo',
+        stay: 'Villelodge Accommodation — Lüderitz',
+        highlight: '',
+        alerts: [{ type: 'danger', text: '⚠️ Evitar conducir de noche si es posible. Parte de la ruta es por caminos de ripio.' }],
+        steps: [
+          { time: '06:30', text: 'Salida temprana de Keetmanshoop. Trayecto 1 hacia Fish River Canyon / Hobas (~2,5–3 h).' },
+          { time: '09:00–09:30', text: 'Llegada a Fish River Canyon. Entrar por Hobas y continuar hasta los miradores.' },
+          { time: '09:30–11:15', text: 'Fish River Canyon (no hacer el trekking de varios días):', list: ['Main Viewpoint', 'Miradores del cañón y puntos panorámicos', 'Caminatas cortas por el borde', 'Fotografías del cañón'] },
+          { time: '11:15', text: 'Salida hacia Lüderitz. Trayecto 2 (~5,5–6,5 h).' },
+          { time: '~13:00', text: 'Parada rápida para comer (llevar comida comprada previamente para no perder tiempo).' },
+          { time: '16:30–17:30', text: 'Llegada a Lüderitz y check-in.' },
+          { time: '17:30–19:00', text: 'Lüderitz (si hay tiempo y energía):', list: ['Centro histórico', 'Felsenkirche & Goerke Haus', 'Arquitectura colonial alemana', 'Waterfront y puerto', 'Diaz Point (opcional con luz)'] }
+        ]
+      },
+      {
+        day: 4, date: '13/5', shortTitle: 'Kolmanskop → Sesriem',
+        title: 'Lüderitz → Kolmanskop → Sesriem',
+        region: 'Desierto',
+        km: '~400 km · ~6 h',
+        stay: 'Namib Desert Camping2Go',
+        highlight: '',
+        alerts: [{ type: 'warn', text: '🎟️ Entrada Kolmanskop: La opción normal incluye tour guiado por la mañana (intentar reservar el primer tour). El permiso especial de fotografía no es imprescindible.' }],
+        steps: [
+          { time: '07:30', text: 'Salida de Lüderitz. Trayecto 1 hacia Kolmanskop (~30 min).' },
+          { time: '08:00–10:30', text: 'Kolmanskop (antigua ciudad minera de diamantes invadida por la arena):', list: ['Casas abandonadas', 'Hospital, Casino y Sala de baile', 'Edificios administrativos', 'Habitaciones llenas de arena', 'Arquitectura colonial alemana'] },
+          { time: '10:30–11:00', text: 'Salida de Kolmanskop. Trayecto 2 hacia Sesriem (~5,5–6 h). Ruta larga de desierto.' },
+          { time: '~17:00', text: 'Llegada a Sesriem y descanso.' }
+        ]
+      },
+      {
+        day: 5, date: '14/5', shortTitle: 'Sossusvlei & Deadvlei',
+        title: 'Sossusvlei · Deadvlei · Big Daddy · Dune 45',
+        region: 'Desierto',
+        km: 'Sesriem → Solitaire ~80 km · ~1 h',
+        stay: 'Solitaire Mountain Lodge',
+        highlight: '🏜️ El gran día del desierto',
+        alerts: [
+          { type: 'danger', text: '⚠️ Salir muy temprano (~05:30–06:00) para aprovechar las primeras horas de luz y evitar el calor.' },
+          { type: 'warn', text: '🚙 Normativa 4x4: Si en mayo de 2027 los 4x4 privados siguen autorizados, entráis con vuestro coche; si se exige shuttle, dejáis el coche en el parking 2x4 y cogéis el shuttle.' }
+        ],
+        steps: [
+          { time: '05:30–06:00', text: 'Entrada a la zona.' },
+          { time: '1. DUNE 45', text: 'Subir parcialmente o hasta la cima. Ver dunas iluminadas por el amanecer y fotografías.' },
+          { time: '2. PARKING 2x4', text: 'Inicio del tramo de arena profunda hacia Deadvlei/Sossusvlei (4x4 propio o shuttle según normativa).' },
+          { time: '3. BIG DADDY', text: 'Una de las dunas más altas (~325 m). Subir por la cresta, vistas sobre Deadvlei y bajar hacia la planicie. Muy recomendable si las condiciones son buenas.' },
+          { time: '4. DEADVLEI', text: '⭐ IMPRESCINDIBLE. Planicie blanca con árboles muertos, dunas naranjas y cielo azul (~1 km caminando por arena desde el parking). Combinación top: Big Daddy → bajar → Deadvlei.' },
+          { time: '5. SOSSUSVLEI', text: 'Continuar hasta la planicie de arcilla rodeada por las dunas del Namib (Sossusvlei ≠ Deadvlei, son dos zonas diferentes).' },
+          { time: '6. SESRIEM CANYON', text: 'Cañón excavado por el río Tsauchab y caminata corta. Si estáis cansados, es lo que sacrificaría antes que Big Daddy o Deadvlei.' },
+          { time: 'Después', text: 'Sesriem → Solitaire (~80 km · ~1 h). Pasear, ver los coches antiguos, parar en la famosa panadería y comer algo.' }
+        ]
+      },
+      {
+        day: 6, date: '15/5', shortTitle: 'Walvis Bay',
+        title: 'Solitaire → Walvis Bay',
+        region: 'Costa',
+        km: '~250 km · ~4 h',
+        stay: 'Nautilus Holiday Home — Walvis Bay',
+        highlight: '',
+        alerts: [],
+        steps: [
+          { time: '08:00', text: 'Salida. Ruta hacia la costa.' },
+          { time: '🌊', text: 'Walvis Bay Lagoon: Flamencos, pelícanos y otras aves.' },
+          { time: '🚢', text: 'Waterfront / puerto: Paseo por la zona marítima y ambiente de la ciudad.' },
+          { time: '🌅', text: 'Atardecer en la costa si queda tiempo.' }
+        ]
+      },
+      {
+        day: 7, date: '16/5', shortTitle: 'Kayak & Sandwich Harbour',
+        title: 'Walvis Bay (Kayak + Sandwich Harbour)',
+        region: 'Costa',
+        km: 'Día de excursiones',
+        stay: 'Nautilus Holiday Home — Walvis Bay',
+        highlight: '⭐ Reservar con antelación',
+        alerts: [{ type: 'warn', text: '💡 Consejo: Intentar combinar kayak + Sandwich Harbour el mismo día ajustando horarios y mareas.' }],
+        steps: [
+          { time: '🦭 Mañana', text: 'Pelican Point — Kayak con focas: Excursión guiada junto a colonias de lobos marinos. Posibilidad de ver delfines y aves marinas. No hace falta experiencia previa.' },
+          { time: '🏜️ Tarde', text: 'Sandwich Harbour (4x4): Enormes dunas del Namib llegando directamente al Atlántico, costa salvaje, paisajes de arena y océano, fauna marina y aves.' }
+        ]
+      },
+      {
+        day: 8, date: '17/5', shortTitle: 'Spitzkoppe',
+        title: 'Walvis Bay → Spitzkoppe',
+        region: 'Damaraland',
+        km: '~150 km · ~2–2,5 h (directo)',
+        stay: 'Spitzkoppe Cabin Camp',
+        highlight: '🚢 Opcional: Zeila Shipwreck',
+        alerts: [
+          { type: 'warn', text: '🚢 OPCIONAL · Desvío Zeila Shipwreck: Suma aprox. +1,5 a 2 h (~310–350 km totales / ~4 h de conducción según ritmo frente a ir directo). Saliendo a las 07:30–08:00 llegás con buen margen para el atardecer en Spitzkoppe. Zona de libre acceso sin permiso por la ruta de sal C34.' }
+        ],
+        steps: [
+          { time: '07:30–08:00', text: 'OPCIONAL · Desvío al barco encallado (Zeila Shipwreck):', list: ['Subir hacia el norte por la costa pasando por Swakopmund por la ruta de sal C34.', 'Parada fotográfica en el barco encallado Zeila Shipwreck (pegado a la C34).', 'Continuar hasta Henties Bay (recomendación: cargar combustible tanque lleno y cuidar neumáticos en caminos de sal) y doblar al este hacia el interior rumbo a Spitzkoppe.'] },
+          { time: '🪨', text: 'Spitzkoppe: Formaciones gigantes de granito, montañas y arcos naturales, paisajes desérticos, caminatas y fotografía.' },
+          { time: '🎨 Opcional', text: 'Arte rupestre: Si queréis visitar los sitios, hacerlo con guía local.' },
+          { time: '🌅', text: 'Atardecer: Intentar estar en los mejores miradores al final del día.' }
+        ]
+      },
+      {
+        day: 9, date: '18/5', shortTitle: 'Damaraland',
+        title: 'Spitzkoppe → Damaraland',
+        region: 'Damaraland',
+        km: '~250 km · ~3–4 h',
+        stay: 'Camp In / Mowani Campsite',
+        highlight: '',
+        alerts: [],
+        steps: [
+          { time: '🪨', text: 'Twyfelfontein: Petroglifos, grabados rupestres, representaciones de animales y antiguos lugares ceremoniales (recomendable con guía).' },
+          { time: 'Si hay tiempo', text: 'Visitar:', list: ['🔥 Burnt Mountain', '🪈 Organ Pipes'] }
+        ]
+      },
+      {
+        day: 10, date: '19/5', shortTitle: 'Elefantes del desierto',
+        title: 'Damaraland (Elefantes del desierto)',
+        region: 'Damaraland',
+        km: 'Día de tracking',
+        stay: 'Camp In / Mowani Campsite',
+        highlight: '⭐ Reservar con antelación',
+        alerts: [{ type: 'warn', text: '⚠️ El avistamiento no está garantizado. Una de las experiencias que más priorizaría de todo el viaje.' }],
+        steps: [
+          { time: '🐘', text: 'Tracking de elefantes del desierto: No es simplemente conducir y esperar encontrarlos.', list: ['Guía y tracker especializados', 'Búsqueda de huellas y seguimiento de movimientos', 'Recorrido por cauces secos y zonas de alimentación'] }
+        ]
+      },
+      {
+        day: 11, date: '20/5', shortTitle: 'Etosha Sur',
+        title: 'Damaraland → Etosha',
+        region: 'Etosha',
+        km: '~330 km · ~4–5 h',
+        stay: 'Okaukuejo Camp',
+        highlight: '',
+        alerts: [],
+        steps: [
+          { time: 'Entrada', text: 'Entrar al parque por Anderson Gate.' },
+          { time: '🐘 Etosha Sur', text: 'Comenzar el safari inmediatamente y recorrer waterholes buscando elefantes, leones, rinocerontes, jirafas, cebras, órix, springbok, ñus, hienas y otros animales.' },
+          { time: '🌙 Noche', text: 'Visitar el waterhole de Okaukuejo, uno de los mejores lugares para observar animales después del atardecer.' }
+        ]
+      },
+      {
+        day: 12, date: '21/5', shortTitle: 'Etosha Central',
+        title: 'Etosha (Safari Central)',
+        region: 'Etosha',
+        km: 'Self-drive safari',
+        stay: 'Halali Camp',
+        highlight: '',
+        alerts: [{ type: 'warn', text: '⭐ Recomiendo especialmente el Night Drive para buscar animales nocturnos tras el cierre del parque.' }],
+        steps: [
+          { time: '🚙 Día', text: 'Día completo de safari en vuestro propio 4x4 yendo de waterhole en waterhole lentamente.' },
+          { time: 'Opcional', text: 'Game Drive guiado o 🌙 Night Drive guiado.' }
+        ]
+      },
+      {
+        day: 13, date: '22/5', shortTitle: 'Etosha Este',
+        title: 'Etosha (Safari Este)',
+        region: 'Etosha',
+        km: 'Hacia Namutoni',
+        stay: 'Namutoni Camp',
+        highlight: '',
+        alerts: [],
+        steps: [
+          { time: '🦒 Safari', text: 'Continuar hacia Namutoni buscando elefantes, leones, jirafas, rinocerontes, cebras, antílopes, felinos y aves.' },
+          { time: '🏰', text: 'Visitar Namutoni Fort y continuar haciendo safari hasta la salida.' }
+        ]
+      },
+      {
+        day: 14, date: '23/5', shortTitle: 'Okonjima → Otjiwarongo',
+        title: 'Etosha → Okonjima → Otjiwarongo',
+        region: 'Centro',
+        km: '~330 km · ~4 h',
+        stay: 'Out of Africa Town Lodge',
+        highlight: '',
+        alerts: [],
+        steps: [
+          { time: 'Salida', text: 'Salida de Etosha.' },
+          { time: '🐆 Okonjima', text: 'Si está disponible, hacer alguna actividad relacionada con conservación, fauna, grandes carnívoros y naturaleza.' },
+          { time: '🏨', text: 'Continuar hacia Otjiwarongo.' }
+        ]
+      },
+      {
+        day: 15, date: '24/5', shortTitle: 'Regreso · Windhoek',
+        title: 'Otjiwarongo → Windhoek',
+        region: 'Centro',
+        km: '~250 km · ~3 h',
+        stay: '✈️ Vuelo de regreso 21:30',
+        highlight: '🚙 Devolución 17:00',
+        alerts: [],
+        steps: [
+          { time: 'Mañana', text: 'Desayuno y salida tranquila hacia Windhoek.' },
+          { time: 'Al llegar', text: 'Tiempo para almorzar, compras de última hora, paseo por Windhoek y repostar combustible.' },
+          { time: '17:00 hs', text: '🚙 Devolución del 4x4 y traslado al aeropuerto.' },
+          { time: '21:30 hs', text: '✈️ Vuelo de regreso.' }
+        ]
+      }
+    ];
+
+    const BOOKINGS = [
+      { id: 'kayak', priority: 'high', date: '16/5 · Walvis Bay', title: '🦭 Kayak con focas (Pelican Point)', note: 'Reservar con antelación · Mañana' },
+      { id: 'sandwich', priority: 'high', date: '16/5 · Walvis Bay', title: '🏜️ Sandwich Harbour 4x4', note: 'Combinar ajustando horarios y mareas' },
+      { id: 'elephants', priority: 'high', date: '18–19/5 · Damaraland', title: '🐘 Tracking de elefantes del desierto', note: 'Con guía y tracker especializados' },
+      { id: 'nightdrive', priority: 'rec', date: '21/5 · Etosha', title: '🌙 Night Drive guiado', note: 'Fauna nocturna tras el cierre del parque' },
+      { id: 'twyfel', priority: 'rec', date: '18/5 · Twyfelfontein', title: '🪨 Visita guiada petroglifos', note: 'Recomendable con guía local' },
+      { id: 'spitz', priority: 'rec', date: '17/5 · Spitzkoppe', title: '🎨 Guía para arte rupestre', note: 'Opcional con guía local' }
+    ];
+
+    const TOP_ITEMS = [
+      { medal: '🥇', title: 'Deadvlei + Big Daddy', desc: 'Árboles muertos, salar blanco y dunas naranjas de 325 m.', podium: true },
+      { medal: '🥈', title: 'Elefantes del desierto', desc: 'Tracking con guía por cauces secos en Damaraland.', podium: true },
+      { medal: '🥉', title: 'Sandwich Harbour', desc: 'Dunas gigantes del Namib muriendo en el Atlántico.', podium: true },
+      { medal: '4', title: '🦭 Kayak con focas', desc: 'Pelican Point junto a colonias de lobos marinos.' },
+      { medal: '5', title: '🦁 Etosha', desc: 'Self-drive safari y waterhole nocturno de Okaukuejo.' },
+      { medal: '6', title: '🏚️ Kolmanskop', desc: 'Ciudad fantasma minera invadida por la arena.' },
+      { medal: '7', title: '🪨 Spitzkoppe', desc: 'Arcos y formaciones gigantes de granito al atardecer.' },
+      { medal: '8', title: '🌊 Fish River Canyon', desc: 'Miradores impresionantes del gran cañón del sur.' }
+    ];
+
+    // LocalStorage State (Fresh theme key so Dark Mode is default)
+    const THEME_KEY = 'namibia_theme_v2';
+    const STORAGE_KEY = 'namibia_roadtrip_state_v1';
+    let state = {
+      theme: 'dark',
+      doneDays: [],
+      doneBookings: [],
+      openDay: 1,
+      region: 'Todas',
+      search: ''
+    };
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) {
+        if (Array.isArray(saved.doneDays)) state.doneDays = saved.doneDays;
+        if (Array.isArray(saved.doneBookings)) state.doneBookings = saved.doneBookings;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(THEME_KEY, state.theme);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          doneDays: state.doneDays,
+          doneBookings: state.doneBookings
+        }));
+      } catch (e) {}
+    }
+
+    // Theme
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const meta = document.getElementById('theme-color-meta');
+      meta.setAttribute('content', state.theme === 'dark' ? '#11100E' : '#FAF6F0');
+      const icon = document.getElementById('themeIcon');
+      if (state.theme === 'dark') {
+        icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    // Tabs
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function jumpToDay(dayNum) {
+      state.region = 'Todas';
+      state.search = '';
+      document.getElementById('daySearch').value = '';
+      state.openDay = dayNum;
+      switchTab('dias');
+      renderDaysView();
+      setTimeout(() => {
+        const el = document.getElementById('day-card-' + dayNum);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+
+    // Render Ruta View
+    function renderRuta() {
+      const doneCount = state.doneDays.length;
+      const pct = Math.round((doneCount / DAYS.length) * 100);
+      document.getElementById('tripProgressLabel').textContent = `${doneCount} / ${DAYS.length} días`;
+      document.getElementById('tripProgressFill').style.width = `${pct}%`;
+      document.getElementById('doneCountBadge').textContent = `${doneCount} completados`;
+
+      const container = document.getElementById('miniTimeline');
+      container.innerHTML = DAYS.map(d => {
+        const isDone = state.doneDays.includes(d.day);
+        return `
+          <button class="mini-item ${isDone ? 'done' : ''}" onclick="jumpToDay(${d.day})">
+            <div class="mini-date">
+              <small>D${d.day}</small>
+              ${d.date}
+            </div>
+            <div class="mini-info">
+              <strong>${d.shortTitle}</strong>
+              <span>${d.km} · ${d.region}</span>
+            </div>
+            <span style="color: ${isDone ? 'var(--ok)' : 'var(--text-muted)'}; font-size: 16px;">${isDone ? '✓' : '›'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render Day Pills & Region Chips
+    function renderDayPills() {
+      const pills = document.getElementById('dayPills');
+      pills.innerHTML = DAYS.map(d => {
+        const isDone = state.doneDays.includes(d.day);
+        const isActive = state.openDay === d.day;
+        return `<button class="day-pill ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectDayPill(${d.day})">${d.date}</button>`;
+      }).join('');
+    }
+
+    function selectDayPill(dayNum) {
+      state.openDay = dayNum;
+      renderDaysView();
+      setTimeout(() => {
+        const el = document.getElementById('day-card-' + dayNum);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    const REGIONS = ['Todas', 'Centro', 'Sur', 'Desierto', 'Costa', 'Damaraland', 'Etosha'];
+    function renderRegionChips() {
+      const wrap = document.getElementById('regionChips');
+      wrap.innerHTML = REGIONS.map(r => `
+        <button class="chip ${state.region === r ? 'active' : ''}" onclick="setRegion('${r}')">${r}</button>
+      `).join('');
+    }
+
+    function setRegion(r) {
+      state.region = r;
+      renderDaysView();
+    }
+
+    document.getElementById('daySearch').addEventListener('input', (e) => {
+      state.search = e.target.value.trim().toLowerCase();
+      renderDaysList();
+    });
+
+    function toggleDayCard(dayNum) {
+      state.openDay = state.openDay === dayNum ? null : dayNum;
+      renderDayPills();
+      renderDaysList();
+    }
+
+    function toggleDayDone(dayNum, e) {
+      e.stopPropagation();
+      const idx = state.doneDays.indexOf(dayNum);
+      if (idx >= 0) state.doneDays.splice(idx, 1);
+      else state.doneDays.push(dayNum);
+      saveState();
+      renderRuta();
+      renderDaysView();
+    }
+
+    function renderDaysList() {
+      const list = document.getElementById('daysList');
+      const filtered = DAYS.filter(d => {
+        const matchRegion = state.region === 'Todas' || d.region === state.region;
+        const q = state.search;
+        if (!q) return matchRegion;
+        const hay = `${d.title} ${d.date} ${d.region} ${d.stay} ${d.steps.map(s => s.text + ' ' + (s.list || []).join(' ')).join(' ')}`.toLowerCase();
+        return matchRegion && hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">No hay días que coincidan con tu búsqueda.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(d => {
+        const isOpen = state.openDay === d.day;
+        const isDone = state.doneDays.includes(d.day);
+        return `
+          <article class="day-card ${isOpen ? 'open' : ''} ${isDone ? 'completed' : ''}" id="day-card-${d.day}">
+            <button class="day-header" onclick="toggleDayCard(${d.day})">
+              <div class="day-num">
+                <small>Día ${d.day}</small>
+                ${d.date}
+              </div>
+              <div class="day-meta">
+                <div class="day-kicker">
+                  <span class="tag">${d.region}</span>
+                  <span class="tag tag-km">${d.km}</span>
+                  ${d.highlight ? `<span class="tag tag-gold">${d.highlight}</span>` : ''}
+                  ${isDone ? `<span class="tag tag-ok">✓ Hecho</span>` : ''}
+                </div>
+                <div class="day-title">${d.title}</div>
+                <div class="day-sub">🏨 ${d.stay}</div>
+              </div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="day-body-wrap">
+              <div class="day-body-inner">
+                <div class="day-body">
+                  <div class="stay-pill">🏨 Alojamiento: ${d.stay}</div>
+                  ${d.alerts.map(a => `<div class="alert-box ${a.type === 'danger' ? 'danger' : ''}">${a.text}</div>`).join('')}
+                  <div class="v-timeline">
+                    ${d.steps.map(s => `
+                      <div class="v-step">
+                        <strong class="time">${s.time}</strong> ${s.text}
+                        ${s.list ? `<ul>${s.list.map(li => `<li>${li}</li>`).join('')}</ul>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                  <button class="done-toggle ${isDone ? 'checked' : ''}" onclick="toggleDayDone(${d.day}, event)">
+                    ${isDone ? '✓ Día completado' : '○ Marcar día como completado'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDaysView() {
+      renderDayPills();
+      renderRegionChips();
+      renderDaysList();
+    }
+
+    // Render Bookings
+    function toggleBooking(id) {
+      const idx = state.doneBookings.indexOf(id);
+      if (idx >= 0) state.doneBookings.splice(idx, 1);
+      else state.doneBookings.push(id);
+      saveState();
+      renderBookings();
+    }
+
+    function renderBookings() {
+      const total = BOOKINGS.length;
+      const done = state.doneBookings.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('bookingsLabel').textContent = `${done} / ${total}`;
+      document.getElementById('bookingsPct').textContent = `${pct}%`;
+      document.getElementById('bookingsFill').style.width = `${pct}%`;
+
+      const renderGroup = (items) => items.map(b => {
+        const checked = state.doneBookings.includes(b.id);
+        return `
+          <button class="booking-item ${checked ? 'checked' : ''}" onclick="toggleBooking('${b.id}')">
+            <div class="check-circle">✓</div>
+            <div class="booking-content">
+              <span class="tag ${b.priority === 'high' ? 'tag-high' : 'tag-warn'}">${b.date}</span>
+              <strong>${b.title}</strong>
+              <span>${b.note}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('highBookings').innerHTML = renderGroup(BOOKINGS.filter(b => b.priority === 'high'));
+      document.getElementById('recBookings').innerHTML = renderGroup(BOOKINGS.filter(b => b.priority === 'rec'));
+    }
+
+    // Render Top & Stays
+    function renderTop() {
+      document.getElementById('topList').innerHTML = TOP_ITEMS.map(item => `
+        <div class="top-card ${item.podium ? 'podium' : ''}">
+          <div class="rank-badge">${item.medal}</div>
+          <div class="top-info">
+            <strong>${item.title}</strong>
+            <span>${item.desc}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const stays = DAYS.slice(0, 14);
+      document.getElementById('staysList').innerHTML = stays.map(d => `
+        <div class="stay-row">
+          <div>
+            <strong>${d.stay}</strong>
+            <small>${d.shortTitle}</small>
+          </div>
+          <div class="stay-date">${d.date}</div>
+        </div>
+      `).join('');
+    }
+
+    // Init
+    applyTheme();
+    renderRuta();
+    renderDaysView();
+    renderBookings();
+    renderTop();
+  </script>
+</body>
+</html>
